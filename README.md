@@ -26,11 +26,11 @@ vlan 50 GW/ip-10.1.1.66/28	vlan 50 GW/ip-10.1.1.67/28
 ```
 ### BRANCH-2 --
 ```
-vlan 10(Management)/int-f0/3  ,pc1     /GW-virtual-ip(hsrp)- 20.1.1.1/28  /NID- 20.1.1.0/28
-vlan 20(HR)        /int-f0/4-5,pc2-3   /GW-virtual-ip(hsrp)- 20.1.1.17/28 /NID- 20.1.1.16/28
-vlan 30(Sales)     /int-f0/6-8,pc4-6   /GW-virtual-ip(hsrp)- 20.1.1.33/28 /NID- 20.1.1.32/28
-vlan 40(Finance)   /int-f0/3-4,pc8-9   /GW-virtual-ip(hsrp)- 20.1.1.49/28 /NID- 20.1.1.48/28
-vlan 50(IT)        /int-f0/5-8,pc10-13 /GW-virtual-ip(hsrp)- 20.1.1.65/28 /NID- 20.1.1.64/28
+vlan 10(Management)/int-f0/3  ,pc11    /GW-virtual-ip(hsrp)- 20.1.1.1/28  /NID- 20.1.1.0/28
+vlan 20(HR)        /int-f0/4-5,pc12-13   /GW-virtual-ip(hsrp)- 20.1.1.17/28 /NID- 20.1.1.16/28
+vlan 30(Sales)     /int-f0/6-8,pc14-15   /GW-virtual-ip(hsrp)- 20.1.1.33/28 /NID- 20.1.1.32/28
+vlan 40(Finance)   /int-f0/3-4,pc16-17   /GW-virtual-ip(hsrp)- 20.1.1.49/28 /NID- 20.1.1.48/28
+vlan 50(IT)        /int-f0/5-8,pc18-20 /GW-virtual-ip(hsrp)- 20.1.1.65/28 /NID- 20.1.1.64/28
 
 on MLS1--                       on MLS2--
 vlan 10 GW/ip-20.1.1.2/28	vlan 10 GW/ip-20.1.1.3/28
