@@ -8,9 +8,9 @@ Designed and implemented a loop-free, high-availability two-tier enterprise netw
 ![Network topology](https://github.com/Srinathp712/Redundant-2-tier-Network-Arch-Project/blob/d820a02a3cd4eb306bdefb5005d1830140aa1ba9/Screenshot%202026-12-04%20112512.png)
 
 ## -> Whole Project description
-####REDUNDANT TWO-TIER ARCH:
-BRANCH-1 --
-VLANS--
+### BRANCH-1 --
+### VLANS--
+```
 vlan 10(Management)/int-f0/3  ,pc1     /GW-virtual-ip(hsrp)- 10.1.1.1/28  /NID- 10.1.1.0/28
 vlan 20(HR)        /int-f0/4-5,pc2-3   /GW-virtual-ip(hsrp)- 10.1.1.17/28 /NID- 10.1.1.16/28
 vlan 30(Sales)     /int-f0/6-8,pc4-6   /GW-virtual-ip(hsrp)- 10.1.1.33/28 /NID- 10.1.1.32/28
@@ -23,9 +23,9 @@ vlan 20 GW/ip-10.1.1.18/28	vlan 20 GW/ip-10.1.1.19/28
 vlan 30 GW/ip-10.1.1.34/28	vlan 30 GW/ip-10.1.1.35/28
 vlan 40 GW/ip-10.1.1.50/28	vlan 40 GW/ip-10.1.1.51/28
 vlan 50 GW/ip-10.1.1.66/28	vlan 50 GW/ip-10.1.1.67/28
-
-BRANCH-2 --
-
+```
+### BRANCH-2 --
+```
 vlan 10(Management)/int-f0/3  ,pc1     /GW-virtual-ip(hsrp)- 20.1.1.1/28  /NID- 20.1.1.0/28
 vlan 20(HR)        /int-f0/4-5,pc2-3   /GW-virtual-ip(hsrp)- 20.1.1.17/28 /NID- 20.1.1.16/28
 vlan 30(Sales)     /int-f0/6-8,pc4-6   /GW-virtual-ip(hsrp)- 20.1.1.33/28 /NID- 20.1.1.32/28
@@ -38,60 +38,58 @@ vlan 20 GW/ip-20.1.1.18/28	vlan 20 GW/ip-20.1.1.19/28
 vlan 30 GW/ip-20.1.1.34/28	vlan 30 GW/ip-20.1.1.35/28
 vlan 40 GW/ip-20.1.1.50/28	vlan 40 GW/ip-20.1.1.51/28
 vlan 50 GW/ip-20.1.1.66/28	vlan 50 GW/ip-20.1.1.67/28
-
-
-
-Spanning-tree--
+```
+### Spanning-tree--
 
 ->on MLS1 i made vlan10,20,30 as root primary and rest secondary. bcz i want MLS1 as root bridge for these vlans.
 ->on MLS2 i made lan 40,50 as root primary and rest secondary. bcz i want MLS2 as root bridge for these vlans.
 ->Used rapid pvst on 4 switches.
 ->Enabled port-fast and BPDU guard on every port (on SW1 and Sw2), except the ports that are connected to others switches.
 
-HSRP--
+### HSRP--
 
 (cisco packet tracer won't support decrement value for track, so configured priority as 105)
 
-->i config priority 105 for vlan 10,20,30 on MLS1, bcz i want to flow these vlan traffics via MLS1.
-->i config priority 105 for vlan 40,50 on MLS2, bcz i want to flow these vlan traffics via MLS2.
-->Given track command for each int vlan, for becoming router standby to active.
+#### ->i config priority 105 for vlan 10,20,30 on MLS1, bcz i want to flow these vlan traffics via MLS1.
+#### ->i config priority 105 for vlan 40,50 on MLS2, bcz i want to flow these vlan traffics via MLS2.
+#### ->Given track command for each int vlan, for becoming router standby to active.
 
-OSPF---
+### OSPF---
 
--> btwen R3 & R4 area 0, remaining all subnets are under area 1
--> set passive-interface default in ospf 1, except links connected  to other routers.
--> ip route 10.1.1.0 255.255.255.0 null0 explanation --
--> on R3 & R4 ip route 10.1.1.0 255.255.255.0 null 0 is used.
+#### -> btwen R3 & R4 area 0, remaining all subnets are under area 1
+#### -> set passive-interface default in ospf 1, except links connected  to other routers.
+#### -> ip route 10.1.1.0 255.255.255.0 null0 explanation --
+#### -> on R3 & R4 ip route 10.1.1.0 255.255.255.0 null 0 is used.
 bcz we configured bgp on ISP side, so bgp wont advertise a subnet unless that subnet already exits in routers routing table.(we can also give 5 network statements like net 10.1.1.0 mask 255.255.255.240 but it results big routing table.so with one command we can get same result instead of 5.
 
-And also Stops BGP Route Flapping: If SW1 reboots or a VLAN goes down inside Branch 1, 10.1.1.16/28 disappears from OSPF. With Option 1, R3 and R4 have to send BGP Withdrawal/Update messages across the entire ISP every time a VLAN blinks. With the /24 summary, the ISP never notices internal VLAN blips.)
+#### And also Stops BGP Route Flapping: If SW1 reboots or a VLAN goes down inside Branch 1, 10.1.1.16/28 disappears from OSPF. With Option 1, R3 and R4 have to send BGP Withdrawal/Update messages across the entire ISP every time a VLAN blinks. With the /24 summary, the ISP never notices internal VLAN blips.)
 
 
--> mention default static route on R3 & R4( ip route 0.0.0.0 0.0.0.0 100.1.1.2 and 100.2.2.2
+#### -> mention default static route on R3 & R4( ip route 0.0.0.0 0.0.0.0 100.1.1.2 and 100.2.2.2
 
--> Enable default-information originate under router ospf 1 on R3 & R4--
+#### -> Enable default-information originate under router ospf 1 on R3 & R4--
 
 The Problem: i typed ip route 0.0.0.0 0.0.0.0 ... on R3 and R4, so R3 and R4 know how to reach the internet/Branch 2—but MLS1 and MLS2 still don't know!
 What This Command Does: default-information originate tells R3 and R4: "Take my static default route (0.0.0.0/0) and announce it down into OSPF so MLS1 and MLS2 automatically know to send all unknown/external traffic up to me."
 Bonus Safety Feature: If R3's cable to R1 (Gi0/0) unplugs, R3's static route disappears, and R3 immediately stops telling MLS1/MLS2 to send internet traffic its way.
 
--> **Cisco packet tracer doesn't supported ibgp so no need to give next-hop-self.** (ebgp can learn the routes and changes the next-hop ip automatically).
+#### -> **Cisco packet tracer doesn't supported ibgp so no need to give next-hop-self.** (ebgp can learn the routes and changes the next-hop ip automatically).
 
--> Follow this, only if ibgp is supported-- on R3 & R4 give next-self-hop.(bcz R1 & R2 receive any updates from routers that are not directly connected, then R1 & R2 doesn't know the routes to reach the destination)
-	ex:R2 receives the routes from R4, so R4 stamps its own ip(100.1.1.2) as    	next-hop, and R2 knows how to reach it, bcz it is directly connected. 	but if R2  advertise same route to R1, if next-hop-self is not enabled, 	then R2 dvertise same routes to R1 with same next-hop ip as 100.2.2.2, 	which R1 doesn't know the route.
+#### -> Follow this, only if ibgp is supported-- on R3 & R4 give next-self-hop.(bcz R1 & R2 receive any updates from routers that are not directly connected, then R1 & R2 doesn't know the routes to reach the destination)
+	ex:R2 receives the routes from R4, so R4 stamps its own ip(100.1.1.2) as next-hop, and R2 knows how to reach it, bcz it is directly connected. but if R2 advertise same route to R1, if next-hop-self is not enabled, then R2 dvertise same routes to R1 with same next-hop ip as 100.2.2.2, which R1 doesn't know the route.
 
-->EBGP--
+### EBGP--
 
--> EBGP is configured on isp side.
--> Routers on isp, only have 10.1.1.0/24, 20.1.1.0/24 routes. which will cover whole branch1 and branch 2 routes.
--> If ISP routers receives the packet, it simply forward to edge router, bcz 10.1.1.0/24 and 20.1.1.0/24 routes are learnt by edge routers only. then edge routers will have a route in ospf routing table.
+#### -> EBGP is configured on isp side.
+#### -> Routers on isp, only have 10.1.1.0/24, 20.1.1.0/24 routes. which will cover whole branch1 and branch 2 routes.
+#### -> If ISP routers receives the packet, it simply forward to edge router, bcz 10.1.1.0/24 and 20.1.1.0/24 routes are learnt by edge routers only. then edge routers will have a route in ospf routing table.
 
-->ACL's
+### ACL's
 
--> ACL is applied on each SVI vlan, except interface vlan 10.
--> each acl deny other vlan subnet(means all departments are isolated, except management)
--> here, each department can't communicate with other dept. Only management dept can communicate with all depts.
-
+#### -> ACL is applied on each SVI vlan, except interface vlan 10.
+#### -> each acl deny other vlan subnet(means all departments are isolated, except management)
+#### -> here, each department can't communicate with other dept. Only management dept can communicate with all depts.
+```
 MLS1(config)#ip access-li ex acl-v20
 MLS1(config-ext-nacl)#deny icmp any 10.1.1.0 0.0.0.15 echo
 MLS1(config-ext-nacl)#deny icmp any 20.1.1.0 0.0.0.15 echo
@@ -106,12 +104,12 @@ MLS1(config-ext-nacl)#ex
 
 MLS1(config-if)#int vlan 20
 MLS1(config-if)#ip access-group acl-v20 in
+```
+### SSH--
 
-->SSH--
-
--> ssh is enabled on all routers and mls
--> only management is allowed to access the devices through ssh.(bcz under lines(line vty) we configured acl(standard acl)).
-
+#### -> ssh is enabled on all routers and mls
+#### -> only management is allowed to access the devices through ssh.(bcz under lines(line vty) we configured acl(standard acl)).
+```
 R5(config)#ip domain na cisco.com
 R5(config)#use cisco pri 15 pass cisco
 R5(config)#crypto key gen rsa gen mod 1024
@@ -129,9 +127,10 @@ R5(config-line)#login local
 R5(config-line)#
 R5(config-line)#exit
 R5(config)#
-=================================================================
+````
+===========================================================================================================================================================================================
 
-->End-to-End Packet Flow (10.1.1.4(pc1) → 20.1.1.4(pc1))
+### ->End-to-End Packet Flow (10.1.1.4(pc1) → 20.1.1.4(pc1))
 
 
 1. Branch 1 PC1 (10.1.1.4, VLAN 10)
